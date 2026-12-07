@@ -13,10 +13,13 @@ Ingredients: 400g cold cooked rice, 2 eggs, 100g chicken, sliced, 2 tbsp kecap m
 
 Steps: 1. Pound shallots, garlic, chillies and shrimp paste. 2. Fry the paste in oil for 2 min. 3. Add chicken; cook 4 min. 4. Add rice, kecap manis and soy sauce; toss on high heat for 5 min. 5. Push aside, fry the eggs, fold through. 6. Season, top with spring onions and serve hot."""
 
+OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(OUT_DIR, exist_ok=True)
+    path = os.path.join(OUT_DIR, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(RECIPE + "\n")
     print(RECIPE)
 
